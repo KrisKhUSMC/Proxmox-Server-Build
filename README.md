@@ -182,4 +182,4 @@ The [full technical walkthrough](WALKTHROUGH.md) also includes detailed configur
 
 ---
 
-**Author:** Kris · B.S. Information Technology · Home Lab & Systems Administration
+**Author:** Kris · IT Support and Systems Administration · U.S. Marine Corps Veteran · B.S. in IT with Certifications · Home Lab Projects
