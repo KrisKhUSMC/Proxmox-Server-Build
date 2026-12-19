@@ -26,7 +26,7 @@
   <a href="#deployed-services">Services</a> ·
   <a href="#project-gallery">Gallery</a> ·
   <a href="#troubleshooting-and-lessons-learned">Troubleshooting</a> ·
-  <a href="WALKTHROUGH.md">Full Technical Walkthrough</a>
+  <a href="DOCUMENTATION.md">Full Technical Documentation</a>
 </p>
 
 ---
@@ -73,7 +73,7 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
 | 1 TB Seagate HDD | Samba Backups and Dated Snapshots |
 | 4 TB External USB HDD | Read-only Jellyfin Media Library |
 
-[Detailed hardware inventory and assembly](WALKTHROUGH.md#step-1-hardware-inventory)
+[Detailed hardware inventory and assembly](DOCUMENTATION.md#step-1-hardware-inventory)
 
 ## Deployed Services
 
@@ -125,7 +125,7 @@ The backup service completed successfully. A non-destructive restore test and a 
   </tr>
 </table>
 
-[UPS installation photograph](images/5ups.png) · [Complete build walkthrough](WALKTHROUGH.md)
+[UPS installation photograph](images/5ups.png) · [Complete build documentation](DOCUMENTATION.md)
 
 </details>
 
@@ -152,24 +152,24 @@ The backup service completed successfully. A non-destructive restore test and a 
 | UPS driver startup problem | Investigated USB permissions and verified battery/online events after configuration. |
 | SMB login on another client | Documented successful access separately from the unresolved sign-in issue and identified log-based diagnostic steps. |
 
-[Read the troubleshooting and maintenance section](WALKTHROUGH.md#step-10-operations-and-recovery)
+[Read the troubleshooting and maintenance section](DOCUMENTATION.md#step-10-operations-and-recovery)
 
 ## Technical documentation
 
 | Documentation | What it covers |
 | --- | --- |
-| [Hardware inventory](WALKTHROUGH.md#step-1-hardware-inventory) | Component selection and storage planning |
-| [Installation and assembly](WALKTHROUGH.md#step-2-installation-media-and-assembly) | ISO verification and physical build |
-| [Proxmox installation](WALKTHROUGH.md#step-3-first-boot-and-proxmox-installation) | First boot and host deployment |
-| [Power management](WALKTHROUGH.md#step-4-battery-backup-and-shutdown-timing) | UPS and NUT event handling |
-| [Networking and access](WALKTHROUGH.md#step-5-management-access-and-firewall) | Management access and firewall design |
-| [Storage and containers](WALKTHROUGH.md#step-6-storage-and-containers) | Host filesystems and LXC deployment |
-| [Samba](WALKTHROUGH.md#step-7-samba-file-sharing) | SMB shares and client access |
-| [Jellyfin](WALKTHROUGH.md#step-8-jellyfin-media-streaming) | Media storage and playback |
-| [Backup automation](WALKTHROUGH.md#step-9-scheduled-file-backups) | rsync, snapshots, and scheduling |
-| [Maintenance and recovery](WALKTHROUGH.md#step-10-operations-and-recovery) | Health checks, logs, and recovery procedures |
+| [Hardware inventory](DOCUMENTATION.md#step-1-hardware-inventory) | Component selection and storage planning |
+| [Installation and assembly](DOCUMENTATION.md#step-2-installation-media-and-assembly) | ISO verification and physical build |
+| [Proxmox installation](DOCUMENTATION.md#step-3-first-boot-and-proxmox-installation) | First boot and host deployment |
+| [Power management](DOCUMENTATION.md#step-4-battery-backup-and-shutdown-timing) | UPS and NUT event handling |
+| [Networking and access](DOCUMENTATION.md#step-5-management-access-and-firewall) | Management access and firewall design |
+| [Storage and containers](DOCUMENTATION.md#step-6-storage-and-containers) | Host filesystems and LXC deployment |
+| [Samba](DOCUMENTATION.md#step-7-samba-file-sharing) | SMB shares and client access |
+| [Jellyfin](DOCUMENTATION.md#step-8-jellyfin-media-streaming) | Media storage and playback |
+| [Backup automation](DOCUMENTATION.md#step-9-scheduled-file-backups) | rsync, snapshots, and scheduling |
+| [Maintenance and recovery](DOCUMENTATION.md#step-10-operations-and-recovery) | Health checks, logs, and recovery procedures |
 
-The [full technical walkthrough](WALKTHROUGH.md) also includes detailed configuration examples for filesystem mounts, the backup timer, and UPS monitoring. Commands are distinguished as recorded results or illustrative examples.
+The [full technical documentation](DOCUMENTATION.md) also includes detailed configuration examples for filesystem mounts, the backup timer, and UPS monitoring. Commands are distinguished as recorded results or illustrative examples.
 
 
 ## Future improvements
