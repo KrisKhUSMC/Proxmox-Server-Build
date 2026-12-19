@@ -5,7 +5,7 @@
 I built a home server around an Intel Core i5-3570K, five drives I already owned, and an uninterruptible power supply (UPS). I wanted one place to share files, stream my movie collection, and recover earlier versions of documents. I installed Proxmox Virtual Environment (VE) directly on the hardware and gave Samba and Jellyfin their own Linux containers.
 
 
-![Completed SilverStone GD09 home server beside the CyberPower UPS](images/1finished-server.jpg)
+![Completed SilverStone GD09 home server beside the CyberPower UPS](images/1finished-server.png)
 
 
 ## System layout
@@ -92,7 +92,7 @@ I purchased the remaining parts through Amazon. I chose a SilverStone GD09 home 
 ### 2.3 Fit the drives and expansion cards
 
 
-![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/3drive-bay.jpg)
+![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/3drive-bay.png)
 
 
 1. I mounted the Micron M.2 SATA SSD on its adapter and fitted the adapter in the PCIe 2.0 x16-size slot. The adapter used a SATA data connection for this drive.
@@ -100,7 +100,7 @@ I purchased the remaining parts through Amazon. I chose a SilverStone GD09 home 
 3. I seated the GTX 970 in the PCIe 3.0 x16 slot and connected its 6-pin and 8-pin power leads. I installed the TP-Link NIC in a PCIe 2.0 x1 slot.
 
 
-![Open GD09 case showing the cooler, expansion cards, and case fans](images/4case-interior.jpg)
+![Open GD09 case showing the cooler, expansion cards, and case fans](images/4case-interior.png)
 
 
 ## Step 3. First boot and Proxmox installation
@@ -142,7 +142,7 @@ ip route
 I cleaned the CyberPower UPS, replaced its batteries, connected it to wall power, and plugged the server into a battery-backed outlet. The USB cable lets Network UPS Tools (NUT) read the UPS state. I configured NUT on the host so it could coordinate shutdown of the physical server.
 
 
-![CyberPower UPS and the USB connection to the Proxmox host](images/5ups.jpg)
+![CyberPower UPS and the USB connection to the Proxmox host](images/5ups.png)
 
 
 **Example · Proxmox host** — Identify the USB device and check the monitoring services. The USB vendor and product IDs on my unit were 0764:0501.
