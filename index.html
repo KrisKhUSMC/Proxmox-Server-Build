@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kris's Proxmox home server portfolio: bare-metal virtualization, Linux containers, network file sharing, storage, backups, and UPS monitoring.">
+  <meta name="theme-color" content="#101c29">
+  <title>Proxmox Home Server | Kris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top">Kris <span> / </span> Homelab</a>
+      <nav aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#validation">Validation</a>
+        <a class="nav-repo" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent infrastructure project</p>
+        <h1 id="hero-title">Proxmox<br>Home Server</h1>
+        <p class="intro">Designed, built, configured, and maintained a bare-metal virtualization environment for network file sharing, media services, automated backups, and power management.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/WALKTHROUGH.md">Technical walkthrough</a>
+          <a class="button secondary" href="#architecture">Explore architecture</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <a href="images/1finished-server.png">
+          <img src="images/1finished-server.png" alt="Completed SilverStone GD09 home server beside its CyberPower UPS">
+        </a>
+        <figcaption>Completed server build</figcaption>
+      </figure>
+    </section>
+
+    <div class="wrap facts" aria-label="Infrastructure at a glance">
+      <div><strong>32 GB</strong><span>DDR3 system memory</span></div>
+      <div><strong>2</strong><span>Linux containers</span></div>
+      <div><strong>5</strong><span>Dedicated storage drives</span></div>
+      <div><strong>1500 VA</strong><span>UPS power protection</span></div>
+    </div>
+
+    <section id="architecture" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">System design</p>
+        <h2>Infrastructure architecture</h2>
+        <p>Separate storage roles keep the hypervisor, guest disks, service data, backups, and media library logically organized.</p>
+      </div>
+      <figure class="architecture">
+        <a href="images/2server-layout.png">
+          <img src="images/2server-layout.png" alt="Proxmox architecture with Micron M.2 boot SSD, Samsung VM and LXC storage, Samba data and backup drives, Jellyfin media drive, and UPS monitoring">
+        </a>
+        <figcaption>Click the diagram to open it at full resolution. Dashed orange connections indicate intended guest root-disk placement.</figcaption>
+      </figure>
+
+      <div class="storage-grid" aria-label="Physical storage roles">
+        <article class="storage">
+          <span class="storage-type">System</span>
+          <h3>256 GB Micron M.2 SATA SSD</h3>
+          <p>Proxmox VE boot and operating system.</p>
+        </article>
+        <article class="storage accent">
+          <span class="storage-type">Virtualization</span>
+          <h3>1 TB Samsung 850 EVO</h3>
+          <p>Assigned VM disks and LXC root filesystem storage.</p>
+          <code>/mnt/pve/ssd-storage</code>
+        </article>
+        <article class="storage">
+          <span class="storage-type">File data</span>
+          <h3>1 TB Seagate SSHD</h3>
+          <p>Active Samba shared files.</p>
+          <code>/mnt/samba-data</code>
+        </article>
+        <article class="storage">
+          <span class="storage-type">Backup</span>
+          <h3>1 TB Seagate HDD</h3>
+          <p>Scheduled copies and dated snapshots.</p>
+          <code>/mnt/samba-backup</code>
+        </article>
+        <article class="storage">
+          <span class="storage-type">Media</span>
+          <h3>4 TB external USB HDD</h3>
+          <p>Existing media library, mounted read-only inside Jellyfin.</p>
+          <code>/mnt/media</code>
+        </article>
+      </div>
+    </section>
+
+    <section id="services" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Implementation</p>
+        <h2>Deployed services</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service">
+          <span class="service-id">CT 100 · LXC</span>
+          <h3>Samba</h3>
+          <p>Authenticated SMB access to dedicated shared-file storage.</p>
+          <p class="outcome"><strong>Verified:</strong> Client access from iPhone and PCs.</p>
+        </article>
+        <article class="service">
+          <span class="service-id">CT 101 · LXC</span>
+          <h3>Jellyfin</h3>
+          <p>Network media playback from a read-only library mount.</p>
+          <p class="outcome"><strong>Verified:</strong> Direct Play on iPhone and TV.</p>
+        </article>
+        <article class="service">
+          <span class="service-id">Host · systemd</span>
+          <h3>Backup automation</h3>
+          <p>Scheduled rsync service and dated hard-linked copies on a separate disk.</p>
+          <p class="outcome"><strong>Verified:</strong> Successful backup service execution.</p>
+        </article>
+        <article class="service">
+          <span class="service-id">Host · NUT</span>
+          <h3>UPS monitoring</h3>
+          <p>USB power-event monitoring and an automated shutdown timer.</p>
+          <p class="outcome"><strong>Verified:</strong> Battery/online status and timer cancellation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Project evidence</p>
+        <h2>Hardware and service gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item inventory">
+          <a href="images/10hardware-inventory.png"><img loading="lazy" src="images/10hardware-inventory.png" alt="Proxmox home server hardware inventory"></a>
+          <figcaption>Hardware inventory</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/3drive-bay.jpg"><img loading="lazy" src="images/3drive-bay.jpg" alt="Installed drives in the server drive bay"></a>
+          <figcaption>Storage installation</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/4case-interior.png"><img loading="lazy" src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 chassis"></a>
+          <figcaption>Chassis assembly</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/6containers.png"><img loading="lazy" src="images/6containers.png" alt="Proxmox container overview for Samba and Jellyfin"></a>
+          <figcaption>Container deployment</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/7samba-share.png"><img loading="lazy" src="images/7samba-share.png" alt="Test folder opened through the Samba share"></a>
+          <figcaption>SMB access validation</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/8jellyfin-playback.png"><img loading="lazy" src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play"></a>
+          <figcaption>Direct Play verification</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/9backup-result.png"><img loading="lazy" src="images/9backup-result.png" alt="Successful backup service execution and schedule"></a>
+          <figcaption>Backup execution</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/5ups.png"><img loading="lazy" src="images/5ups.png" alt="CyberPower UPS connected to the Proxmox server"></a>
+          <figcaption>UPS installation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="validation" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Operations</p>
+        <h2>Troubleshooting and validation</h2>
+      </div>
+      <div class="case-list">
+        <article><h3>Hardware startup failures</h3><p>Isolated front-panel wiring, power cabling, and a faulty RAM module; restored stable operation and installed replacement memory.</p></article>
+        <article><h3>BIOS B4 with USB storage</h3><p>Isolated the external USB HDD as a boot trigger. Verified that the server boots when the drive is disconnected.</p></article>
+        <article><h3>GPU driver compatibility</h3><p>Documented a driver/kernel build failure and retained Direct Play instead of relying on GPU transcoding.</p></article>
+        <article><h3>UPS driver and power events</h3><p>Investigated USB permissions, then confirmed battery status transitions and cancellation of the scheduled shutdown timer.</p></article>
+      </div>
+      <aside class="validation-note">
+        <h3>Next validation tasks</h3>
+        <ul>
+          <li>Perform a non-destructive backup restore test.</li>
+          <li>Document a controlled UPS timer-expiry shutdown.</li>
+          <li>Verify host access controls and current guest root-disk placement.</li>
+          <li>Investigate the remaining SMB client sign-in issue.</li>
+        </ul>
+      </aside>
+      <div class="actions bottom-actions">
+        <a class="button primary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/WALKTHROUGH.md">Read the complete walkthrough</a>
+        <a class="button secondary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build">View repository</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Built by Kris · B.S. Information Technology</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
