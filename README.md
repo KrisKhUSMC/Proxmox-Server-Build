@@ -85,6 +85,14 @@ The backup service completed successfully. A non-destructive restore test and a 
 <summary><strong>Hardware Assembly and Service Validation</strong></summary>
 
 <table>
+    <tr>
+    <td align="center" colspan="2">
+      <a href="images/10hardware-inventory.png">
+        <img src="images/10hardware-inventory.png" alt="Proxmox server hardware inventory" width="800">
+      </a>
+      <p><strong>Hardware Inventory</strong></p>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <a href="images/3drive-bay.jpg"><img src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives" width="400"></a>
