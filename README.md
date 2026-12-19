@@ -92,7 +92,7 @@ I purchased the remaining parts through Amazon. I chose a SilverStone GD09 home 
 ### 2.3 Fit the drives and expansion cards
 
 
-![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/3drive-bay.png)
+![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/3drive-bay.jpg)
 
 
 1. I mounted the Micron M.2 SATA SSD on its adapter and fitted the adapter in the PCIe 2.0 x16-size slot. The adapter used a SATA data connection for this drive.
