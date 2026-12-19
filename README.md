@@ -49,11 +49,11 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
   <img src="images/2server-layout.png" alt="Proxmox host architecture showing Samba, Jellyfin, separate storage drives, nightly backups, and UPS monitoring" width="900">
 </p>
 
-| Hypervisor | Compute | Storage | Power protection |
+| Hypervisor | Compute | Storage | Power Protection |
 | --- | --- | --- | --- |
-| Proxmox VE, bare metal | Intel Core i5-3570K, 32 GB DDR3 | Five dedicated drives | CyberPower 1500 VA UPS |
+| Proxmox VE, Bare-Metal | Intel Core i5-3570K, 32 GB DDR3 | Five Dedicated Drives | CyberPower 1500 VA UPS |
 
-## Hardware and storage
+## Hardware and Storage
 
 | Component | Specification |
 | --- | --- |
@@ -62,25 +62,25 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
 | Memory | 32 GB DDR3-1600 |
 | Graphics | NVIDIA GeForce GTX 970 |
 | Chassis | SilverStone GD09 |
-| Network | 1 GbE; 2.5 GbE expansion capability |
+| Network | 1 GbE; 2.5 GbE Expansion Capability |
 | UPS | CyberPower CP1500 AVR LCD |
 
 | Drive | Assigned role |
 | --- | --- |
-| 256 GB Micron SSD | Proxmox VE operating system |
-| 1 TB Samsung 850 EVO SSD | Additional VM and container storage |
-| 1 TB Seagate SSHD | Active Samba data |
-| 1 TB Seagate HDD | Samba backups and dated snapshots |
-| 4 TB external USB HDD | Read-only Jellyfin media library |
+| 256 GB Micron SSD | Proxmox VE Operating System |
+| 1 TB Samsung 850 EVO SSD | Additional VM and Container Storage |
+| 1 TB Seagate SSHD | Active Samba Data |
+| 1 TB Seagate HDD | Samba Backups and Dated Snapshots |
+| 4 TB External USB HDD | Read-only Jellyfin Media Library |
 
 [Detailed hardware inventory and assembly](WALKTHROUGH.md#step-1-hardware-inventory)
 
-## Deployed services
+## Deployed Services
 
-| Service | Implementation | Observed outcome |
+| Service | Implementation | Observed Outcome |
 | --- | --- | --- |
 | Proxmox VE | Bare-metal host and container management | Both LXC containers observed running |
-| Samba · CT 100 | Authenticated SMB file sharing | Successful access from iPhone and PCs; a separate device has a documented sign-in issue |
+| Samba · CT 100 | Authenticated SMB file sharing | Successful access from iPhone and PCs; a separate device has a sign-in issue |
 | Jellyfin · CT 101 | Read-only media mount | Direct Play verified on iPhone and TV |
 | Backup automation | Host-based rsync, hard-linked snapshots, and systemd timer | Backup service completed successfully |
 | Network UPS Tools (NUT) | USB monitoring and scheduled shutdown handler | Battery/online states and timer cancellation verified |
@@ -90,37 +90,37 @@ The backup service completed successfully. A non-destructive restore test and a 
 ## Project gallery
 
 <details open>
-<summary><strong>Hardware assembly and service validation</strong></summary>
+<summary><strong>Hardware Assembly and Service Validation</strong></summary>
 
 <table>
   <tr>
     <td align="center" width="50%">
       <a href="images/3drive-bay.jpg"><img src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives" width="400"></a>
-      <p><strong>Storage installation</strong></p>
+      <p><strong>Storage Installation</strong></p>
     </td>
     <td align="center" width="50%">
       <a href="images/4case-interior.png"><img src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 server" width="400"></a>
-      <p><strong>Chassis assembly</strong></p>
+      <p><strong>Chassis Assembly</strong></p>
     </td>
   </tr>
   <tr>
     <td align="center">
       <a href="images/6containers.png"><img src="images/6containers.png" alt="Proxmox VE container overview for Samba and Jellyfin" width="400"></a>
-      <p><strong>Container deployment</strong></p>
+      <p><strong>Container Deployment</strong></p>
     </td>
     <td align="center">
       <a href="images/7samba-share.png"><img src="images/7samba-share.png" alt="Test folder opened through the Samba share" width="400"></a>
-      <p><strong>SMB access validation</strong></p>
+      <p><strong>SMB Access Validation</strong></p>
     </td>
   </tr>
   <tr>
     <td align="center">
       <a href="images/8jellyfin-playback.png"><img src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play" width="400"></a>
-      <p><strong>Direct Play verification</strong></p>
+      <p><strong>Direct Play Verification</strong></p>
     </td>
     <td align="center">
       <a href="images/9backup-result.png"><img src="images/9backup-result.png" alt="Successful backup service exit status and next scheduled run" width="400"></a>
-      <p><strong>Backup execution</strong></p>
+      <p><strong>Backup Execution</strong></p>
     </td>
   </tr>
 </table>
@@ -129,7 +129,7 @@ The backup service completed successfully. A non-destructive restore test and a 
 
 </details>
 
-## Systems administration skills demonstrated
+## Systems Administration Skills Demonstrated
 
 | Competency | Practical application |
 | --- | --- |
@@ -142,9 +142,9 @@ The backup service completed successfully. A non-destructive restore test and a 
 | Technical support | Hardware fault isolation, authentication troubleshooting, and log analysis |
 | Documentation | Reproducible steps, configuration examples, validated results, and remaining tests |
 
-## Troubleshooting and lessons learned
+## Troubleshooting and Lessons Learned
 
-| Issue | Diagnostic approach and outcome |
+| Issue | Diagnostic Approach and Outcome |
 | --- | --- |
 | Intermittent power cycling | Checked front-panel connections, power cables, and RAM; isolated a faulty memory module and installed 32 GB of replacement memory. |
 | BIOS stopped at B4 with USB drive attached | Isolated the external drive as a boot-time trigger; booting with it disconnected worked. |
