@@ -5,12 +5,14 @@
 I built a home server around an Intel Core i5-3570K, five drives I already owned, and an uninterruptible power supply (UPS). I wanted one place to share files, stream my movie collection, and recover earlier versions of documents. I installed Proxmox Virtual Environment (VE) directly on the hardware and gave Samba and Jellyfin their own Linux containers.
 
 
-![Completed SilverStone GD09 home server beside the CyberPower UPS](images/finished-server.jpg)
+![Completed SilverStone GD09 home server beside the CyberPower UPS](images/1finished-server.jpg)
 
 
 ## System layout
 
-![Proxmox VE hosts Samba in CT 100 and Jellyfin in CT 101. Samba data is backed up nightly to a second disk. Jellyfin reads the external media drive through a read-only mount.](images/server-layout.png)
+
+![Proxmox VE hosts Samba in CT 100 and Jellyfin in CT 101. Samba data is backed up nightly to a second disk. Jellyfin reads the external media drive through a read-only mount.](images/2server-layout.png)
+
 
 ## What I verified
 
@@ -89,17 +91,17 @@ I purchased the remaining parts through Amazon. I chose a SilverStone GD09 home 
 
 ### 2.3 Fit the drives and expansion cards
 
-<!-- PHOTO: drive-bay.jpg
-![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/drive-bay.jpg)
--->
+
+![How I fitted two hard drives and a SATA SSD in the GD09 drive bay](images/3drive-bay.jpg)
+
 
 1. I mounted the Micron M.2 SATA SSD on its adapter and fitted the adapter in the PCIe 2.0 x16-size slot. The adapter used a SATA data connection for this drive.
 2. The drive bay had limited clearance. I adjusted the mounting arrangement to secure both 3.5-inch drives and the Samsung SSD, then connected SATA data and power.
 3. I seated the GTX 970 in the PCIe 3.0 x16 slot and connected its 6-pin and 8-pin power leads. I installed the TP-Link NIC in a PCIe 2.0 x1 slot.
 
-<!-- PHOTO: case-interior.jpg
-![Open GD09 case showing the cooler, expansion cards, and case fans](images/case-interior.jpg)
--->
+
+![Open GD09 case showing the cooler, expansion cards, and case fans](images/4case-interior.jpg)
+
 
 ## Step 3. First boot and Proxmox installation
 
@@ -139,9 +141,9 @@ ip route
 
 I cleaned the CyberPower UPS, replaced its batteries, connected it to wall power, and plugged the server into a battery-backed outlet. The USB cable lets Network UPS Tools (NUT) read the UPS state. I configured NUT on the host so it could coordinate shutdown of the physical server.
 
-<!-- PHOTO: ups.jpg
-![CyberPower UPS and the USB connection to the Proxmox host](images/ups.jpg)
--->
+
+![CyberPower UPS and the USB connection to the Proxmox host](images/5ups.jpg)
+
 
 **Example · Proxmox host** — Identify the USB device and check the monitoring services. The USB vendor and product IDs on my unit were 0764:0501.
 
@@ -255,9 +257,9 @@ findmnt --mountpoint /mnt/media
 pct list
 ```
 
-<!-- PHOTO: containers.png
-![Proxmox VE showing Samba in CT 100 and Jellyfin in CT 101](images/containers.png)
--->
+
+![Proxmox VE showing Samba in CT 100 and Jellyfin in CT 101](images/6containers.png)
+
 
 ## Step 7. Samba file sharing
 
@@ -312,9 +314,9 @@ systemctl is-active smbd
 
 I opened **Files → Browse → Connect to Server** on my iPhone, entered the Samba address, and signed in as a registered user. I also verified access on my PCs. A separate device had trouble signing in. [Step 10](#step-10-operations-and-recovery) shows how I would capture a new attempt.
 
-<!-- PHOTO: samba-share.png
-![A test folder opened through the Samba share](images/samba-share.png)
--->
+
+![A test folder opened through the Samba share](images/7samba-share.png)
+
 
 ## Step 8. Jellyfin media streaming
 
@@ -369,9 +371,9 @@ pct exec 101 -- systemctl restart jellyfin
 
 Playback worked after the restart. The NVIDIA driver build had failed against my Proxmox kernel. My iPhone and TV could play the original files through Direct Play, so I kept that configuration.
 
-<!-- PHOTO: jellyfin-playback.png
-![Jellyfin playback details showing Direct Play](images/jellyfin-playback.png)
--->
+
+![Jellyfin playback details showing Direct Play](images/8jellyfin-playback.png)
+
 
 ## Step 9. Scheduled file backups
 
@@ -418,9 +420,9 @@ systemctl status samba-backup.service
 
 The timer showed an 11 p.m. run. The service showed `inactive (dead)` after it exited with `status=0/SUCCESS`. That is the expected idle state between runs. My original cleanup rule used `-mtime +30`. An additional 11 a.m. run and a 15-day threshold were proposed changes. I would verify both against the live files above.
 
-<!-- PHOTO: backup-result.png
-![Backup service exit status and the next scheduled timer run](images/backup-result.png)
--->
+
+![Backup service exit status and the next scheduled timer run](images/9backup-result.png)
+
 
 ## Step 10. Operations and recovery
 
