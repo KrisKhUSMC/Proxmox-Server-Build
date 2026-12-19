@@ -4,9 +4,9 @@
 
 I built a home server around an Intel Core i5-3570K, five drives I already owned, and an uninterruptible power supply (UPS). I wanted one place to share files, stream my movie collection, and recover earlier versions of documents. I installed Proxmox Virtual Environment (VE) directly on the hardware and gave Samba and Jellyfin their own Linux containers.
 
-<!-- PHOTO: finished-server.jpg
+
 ![Completed SilverStone GD09 home server beside the CyberPower UPS](images/finished-server.jpg)
--->
+
 
 ## System layout
 
