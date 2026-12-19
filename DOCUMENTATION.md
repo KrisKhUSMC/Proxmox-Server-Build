@@ -68,6 +68,10 @@ I purchased the remaining parts through Amazon. I chose a SilverStone GD09 home 
 
 **Design decision.** Keeping the operating system, applications, shared files, and backups on separate drives gave me a specific disk to check when a service lost access to its files. The network initially ran at 1 GbE. The add-in card provided a path to 2.5 GbE.
 
+
+![Hardware inventory and acquisition](images/10hardware-inventory.png)
+
+
 ## Step 2. Installation media and assembly
 
 ### 2.1 Prepare the Proxmox USB installer
