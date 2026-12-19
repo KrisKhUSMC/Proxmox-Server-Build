@@ -9,14 +9,6 @@
 </p>
 
 <p align="center">
-  <img alt="Proxmox VE" src="https://img.shields.io/badge/Proxmox-VE-E57000?style=flat-square">
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-Administration-253348?style=flat-square">
-  <img alt="LXC" src="https://img.shields.io/badge/LXC-Containers-2563EB?style=flat-square">
-  <img alt="Bash" src="https://img.shields.io/badge/Bash-Automation-16835D?style=flat-square">
-  <img alt="systemd" src="https://img.shields.io/badge/systemd-Scheduling-555555?style=flat-square">
-</p>
-
-<p align="center">
   <img src="images/1finished-server.png" alt="Completed SilverStone GD09 home server beside the CyberPower UPS" width="740">
 </p>
 
