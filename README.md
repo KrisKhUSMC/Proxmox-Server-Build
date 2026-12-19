@@ -1,0 +1,185 @@
+<h1 align="center">Proxmox Home Server</h1>
+
+<p align="center">
+  <strong>Virtualization · Linux Administration · IT Infrastructure</strong>
+</p>
+
+<p align="center">
+  A self-hosted infrastructure project designed, built, configured, and maintained by Kris.
+</p>
+
+<p align="center">
+  <img alt="Proxmox VE" src="https://img.shields.io/badge/Proxmox-VE-E57000?style=flat-square">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-Administration-253348?style=flat-square">
+  <img alt="LXC" src="https://img.shields.io/badge/LXC-Containers-2563EB?style=flat-square">
+  <img alt="Bash" src="https://img.shields.io/badge/Bash-Automation-16835D?style=flat-square">
+  <img alt="systemd" src="https://img.shields.io/badge/systemd-Scheduling-555555?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="images/1finished-server.png" alt="Completed SilverStone GD09 home server beside the CyberPower UPS" width="740">
+</p>
+
+<p align="center">
+  <a href="#infrastructure-architecture">Architecture</a> ·
+  <a href="#hardware-and-storage">Hardware</a> ·
+  <a href="#deployed-services">Services</a> ·
+  <a href="#project-gallery">Gallery</a> ·
+  <a href="#troubleshooting-and-lessons-learned">Troubleshooting</a> ·
+  <a href="WALKTHROUGH.md">Full Technical Walkthrough</a>
+</p>
+
+---
+
+## Project overview
+
+I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home server using repurposed hardware and dedicated storage for file sharing, media streaming, and backup operations. The project demonstrates the complete infrastructure lifecycle, from hardware selection and assembly to Linux deployment, service configuration, operational monitoring, and troubleshooting.
+
+**Project objectives**
+
+- Centralize shared files through authenticated SMB access.
+- Isolate services in independent Linux containers.
+- Preserve an existing media library through a read-only mount.
+- Automate scheduled backups to a separate physical disk.
+- Monitor UPS power events and coordinate a graceful shutdown.
+
+## Infrastructure architecture
+
+<p align="center">
+  <img src="images/2server-layout.png" alt="Proxmox host architecture showing Samba, Jellyfin, separate storage drives, nightly backups, and UPS monitoring" width="900">
+</p>
+
+| Hypervisor | Compute | Storage | Power protection |
+| --- | --- | --- | --- |
+| Proxmox VE, bare metal | Intel Core i5-3570K, 32 GB DDR3 | Five dedicated drives | CyberPower 1500 VA UPS |
+
+## Hardware and storage
+
+| Component | Specification |
+| --- | --- |
+| Motherboard | MSI Z77A-G45 |
+| Processor | Intel Core i5-3570K |
+| Memory | 32 GB DDR3-1600 |
+| Graphics | NVIDIA GeForce GTX 970 |
+| Chassis | SilverStone GD09 |
+| Network | 1 GbE; 2.5 GbE expansion capability |
+| UPS | CyberPower CP1500 AVR LCD |
+
+| Drive | Assigned role |
+| --- | --- |
+| 256 GB Micron SSD | Proxmox VE operating system |
+| 1 TB Samsung 850 EVO SSD | Additional VM and container storage |
+| 1 TB Seagate SSHD | Active Samba data |
+| 1 TB Seagate HDD | Samba backups and dated snapshots |
+| 4 TB external USB HDD | Read-only Jellyfin media library |
+
+[Detailed hardware inventory and assembly](WALKTHROUGH.md#step-1-hardware-inventory)
+
+## Deployed services
+
+| Service | Implementation | Observed outcome |
+| --- | --- | --- |
+| Proxmox VE | Bare-metal host and container management | Both LXC containers observed running |
+| Samba · CT 100 | Authenticated SMB file sharing | Successful access from iPhone and PCs; a separate device has a documented sign-in issue |
+| Jellyfin · CT 101 | Read-only media mount | Direct Play verified on iPhone and TV |
+| Backup automation | Host-based rsync, hard-linked snapshots, and systemd timer | Backup service completed successfully |
+| Network UPS Tools (NUT) | USB monitoring and scheduled shutdown handler | Battery/online states and timer cancellation verified |
+
+The backup service completed successfully. A non-destructive restore test and a full timed UPS shutdown remain separate validation tasks.
+
+## Project gallery
+
+<details open>
+<summary><strong>Hardware assembly and service validation</strong></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="images/3drive-bay.jpg"><img src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives" width="400"></a>
+      <p><strong>Storage installation</strong></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="images/4case-interior.png"><img src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 server" width="400"></a>
+      <p><strong>Chassis assembly</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="images/6containers.png"><img src="images/6containers.png" alt="Proxmox VE container overview for Samba and Jellyfin" width="400"></a>
+      <p><strong>Container deployment</strong></p>
+    </td>
+    <td align="center">
+      <a href="images/7samba-share.png"><img src="images/7samba-share.png" alt="Test folder opened through the Samba share" width="400"></a>
+      <p><strong>SMB access validation</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="images/8jellyfin-playback.png"><img src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play" width="400"></a>
+      <p><strong>Direct Play verification</strong></p>
+    </td>
+    <td align="center">
+      <a href="images/9backup-result.png"><img src="images/9backup-result.png" alt="Successful backup service exit status and next scheduled run" width="400"></a>
+      <p><strong>Backup execution</strong></p>
+    </td>
+  </tr>
+</table>
+
+[UPS installation photograph](images/5ups.png) · [Complete build walkthrough](WALKTHROUGH.md)
+
+</details>
+
+## Systems administration skills demonstrated
+
+| Competency | Practical application |
+| --- | --- |
+| Linux administration | Filesystems, mount management, service management, and CLI diagnostics |
+| Virtualization | Proxmox VE deployment and LXC lifecycle management |
+| Networking | LAN connectivity, SMB access, and verified Jellyfin container firewall rules |
+| Storage administration | UUID-based mounts, separate disk roles, and read-only bindings |
+| Automation | Bash scripting, rsync, scheduled systemd services, and event handling |
+| Availability and recovery | UPS monitoring, backup execution checks, and recovery planning |
+| Technical support | Hardware fault isolation, authentication troubleshooting, and log analysis |
+| Documentation | Reproducible steps, configuration examples, validated results, and remaining tests |
+
+## Troubleshooting and lessons learned
+
+| Issue | Diagnostic approach and outcome |
+| --- | --- |
+| Intermittent power cycling | Checked front-panel connections, power cables, and RAM; isolated a faulty memory module and installed 32 GB of replacement memory. |
+| BIOS stopped at B4 with USB drive attached | Isolated the external drive as a boot-time trigger; booting with it disconnected worked. |
+| NVIDIA driver build failed | Identified the driver/kernel obstacle; retained direct media playback rather than depending on GPU transcoding. |
+| UPS driver startup problem | Investigated USB permissions and verified battery/online events after configuration. |
+| SMB login on another client | Documented successful access separately from the unresolved sign-in issue and identified log-based diagnostic steps. |
+
+[Read the troubleshooting and maintenance section](WALKTHROUGH.md#step-10-operations-and-recovery)
+
+## Technical documentation
+
+| Documentation | What it covers |
+| --- | --- |
+| [Hardware inventory](WALKTHROUGH.md#step-1-hardware-inventory) | Component selection and storage planning |
+| [Installation and assembly](WALKTHROUGH.md#step-2-installation-media-and-assembly) | ISO verification and physical build |
+| [Proxmox installation](WALKTHROUGH.md#step-3-first-boot-and-proxmox-installation) | First boot and host deployment |
+| [Power management](WALKTHROUGH.md#step-4-battery-backup-and-shutdown-timing) | UPS and NUT event handling |
+| [Networking and access](WALKTHROUGH.md#step-5-management-access-and-firewall) | Management access and firewall design |
+| [Storage and containers](WALKTHROUGH.md#step-6-storage-and-containers) | Host filesystems and LXC deployment |
+| [Samba](WALKTHROUGH.md#step-7-samba-file-sharing) | SMB shares and client access |
+| [Jellyfin](WALKTHROUGH.md#step-8-jellyfin-media-streaming) | Media storage and playback |
+| [Backup automation](WALKTHROUGH.md#step-9-scheduled-file-backups) | rsync, snapshots, and scheduling |
+| [Maintenance and recovery](WALKTHROUGH.md#step-10-operations-and-recovery) | Health checks, logs, and recovery procedures |
+
+The [full technical walkthrough](WALKTHROUGH.md) also includes detailed configuration examples for filesystem mounts, the backup timer, and UPS monitoring. Commands are distinguished as recorded results or illustrative examples.
+
+
+## Future improvements
+
+- [ ] Complete and document a non-destructive backup restore test.
+- [ ] Complete a controlled UPS timer-expiry shutdown test.
+- [ ] Validate host management access and firewall settings end to end.
+- [ ] Enable and benchmark the 2.5 GbE network upgrade.
+- [ ] Resolve the remaining SMB client authentication issue.
+
+---
+
+**Author:** Kris · B.S. Information Technology · Home Lab & Systems Administration
