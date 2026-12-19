@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kris's Proxmox home server portfolio: bare-metal virtualization, Linux containers, network file sharing, storage, backups, and UPS monitoring.">
+  <meta name="theme-color" content="#000000">
+  <title>Proxmox Home Server | Kris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top">Kris <span> / </span> Homelab</a>
+      <nav aria-label="Main navigation">
+        <a href="#project-overview">Overview</a>
+        <a href="#infrastructure-architecture">Architecture</a>
+        <a href="#hardware-and-storage">Hardware</a>
+        <a href="#deployed-services">Services</a>
+        <a href="#project-gallery">Gallery</a>
+        <a href="#systems-administration-skills-demonstrated">Skills</a>
+        <a href="#troubleshooting-and-lessons-learned">Troubleshooting</a>
+        <a href="#technical-documentation">Documentation</a>
+        <a class="nav-repo" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Proxmox<br>Home Server</h1>
+        <p class="hero-tags">Assembly · IT Infrastructure · Configuration · Virtualization · Administration · Scripting · Documentation</p>
+        <p class="intro">A self-hosted server project designed, built, configured, and maintained by Kris.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md">Full Technical Documentation</a>
+          <a class="button secondary" href="#infrastructure-architecture">Explore architecture</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <a href="images/1finished-server.png">
+          <img src="images/1finished-server.png" alt="Completed SilverStone GD09 home server beside the CyberPower UPS">
+        </a>
+        <figcaption>Completed server build</figcaption>
+      </figure>
+    </section>
+
+    <div class="wrap facts" aria-label="Infrastructure at a glance">
+      <div><strong>32 GB</strong><span>DDR3 system memory</span></div>
+      <div><strong>2</strong><span>Linux containers</span></div>
+      <div><strong>5</strong><span>Dedicated storage drives</span></div>
+      <div><strong>1500 VA</strong><span>UPS power protection</span></div>
+    </div>
+
+    <section id="project-overview" class="section wrap">
+      <div class="section-heading">
+        <h2>Project Overview</h2>
+      </div>
+      <div class="prose">
+        <p>I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home server using repurposed hardware and dedicated storage for file sharing, media streaming, and backup operations. The project demonstrates the complete infrastructure lifecycle, from hardware selection and assembly to Linux deployment, service configuration, operational monitoring, and troubleshooting.</p>
+        <h3>Project Objectives</h3>
+        <ul>
+          <li>Centralize shared files through authenticated SMB access.</li>
+          <li>Isolate services in independent Linux containers.</li>
+          <li>Preserve an existing media library through a read-only mount.</li>
+          <li>Automate scheduled backups to a separate physical disk.</li>
+          <li>Monitor UPS power events and coordinate a graceful shutdown.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="infrastructure-architecture" class="section wrap">
+      <div class="section-heading">
+        <h2>Infrastructure Architecture</h2>
+        <p>Separate storage roles keep the hypervisor, guest disks, service data, backups, and media library logically organized.</p>
+      </div>
+      <figure class="architecture">
+        <a href="images/2server-layout.png">
+          <img src="images/2server-layout.png" alt="Proxmox host architecture showing Micron M.2 SSD, Samsung VM and LXC storage, Samba, Jellyfin, separate storage drives, nightly backups, and UPS monitoring">
+        </a>
+        <figcaption>Click the diagram to open it at full resolution. Dashed orange connections indicate intended guest root-disk placement.</figcaption>
+      </figure>
+      <div class="table-frame" role="region" aria-label="Infrastructure summary" tabindex="0">
+        <table class="data-table wide">
+          <thead><tr><th scope="col">Hypervisor</th><th scope="col">Compute</th><th scope="col">Storage</th><th scope="col">Power Protection</th></tr></thead>
+          <tbody><tr><td>Proxmox VE, Bare-Metal</td><td>Intel Core i5-3570K, 32 GB DDR3</td><td>Five Dedicated Drives</td><td>CyberPower 1500 VA UPS</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="hardware-and-storage" class="section wrap">
+      <div class="section-heading"><h2>Hardware and Storage</h2></div>
+      <h3 class="subheading">Hardware Specifications</h3>
+      <div class="table-frame" role="region" aria-label="Hardware specifications" tabindex="0">
+        <table class="data-table">
+          <thead><tr><th scope="col">Component</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Motherboard</th><td>MSI Z77A-G45</td></tr>
+            <tr><th scope="row">Processor</th><td>Intel Core i5-3570K</td></tr>
+            <tr><th scope="row">Memory</th><td>32 GB DDR3-1600</td></tr>
+            <tr><th scope="row">Graphics</th><td>NVIDIA GeForce GTX 970</td></tr>
+            <tr><th scope="row">Chassis</th><td>SilverStone GD09</td></tr>
+            <tr><th scope="row">Network</th><td>1 GbE; 2.5 GbE Expansion Capability</td></tr>
+            <tr><th scope="row">UPS</th><td>CyberPower CP1500 AVR LCD</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="subheading">Physical Storage</h3>
+      <div class="table-frame" role="region" aria-label="Storage drive assignments" tabindex="0">
+        <table class="data-table wide">
+          <thead><tr><th scope="col">Drive</th><th scope="col">Assigned Role</th><th scope="col">Host Mount / Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">256 GB Micron M.2 SATA SSD</th><td>Proxmox VE Operating System</td><td>System and boot storage</td></tr>
+            <tr><th scope="row">1 TB Samsung 850 EVO SSD</th><td>Assigned VM Disks and LXC Root Filesystems</td><td><code>/mnt/pve/ssd-storage</code></td></tr>
+            <tr><th scope="row">1 TB Seagate SSHD</th><td>Active Samba Data</td><td><code>/mnt/samba-data</code></td></tr>
+            <tr><th scope="row">1 TB Seagate HDD</th><td>Samba Backups and Dated Snapshots</td><td><code>/mnt/samba-backup</code></td></tr>
+            <tr><th scope="row">4 TB External USB HDD</th><td>Read-only Jellyfin Media Library</td><td><code>/mnt/media</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="supporting-link"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-1-hardware-inventory">Detailed hardware inventory and assembly</a></p>
+    </section>
+
+    <section id="deployed-services" class="section wrap">
+      <div class="section-heading"><h2>Deployed Services</h2></div>
+      <div class="table-frame" role="region" aria-label="Deployed services and observed results" tabindex="0">
+        <table class="data-table wide">
+          <thead><tr><th scope="col">Service</th><th scope="col">Implementation</th><th scope="col">Observed Outcome</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Proxmox VE</th><td>Bare-metal host and container management</td><td>Both LXC containers observed running</td></tr>
+            <tr><th scope="row">Samba · CT 100</th><td>Authenticated SMB file sharing</td><td>Successful access from iPhone and PCs; a separate device has a sign-in issue</td></tr>
+            <tr><th scope="row">Jellyfin · CT 101</th><td>Read-only media mount</td><td>Direct Play verified on iPhone and TV</td></tr>
+            <tr><th scope="row">Backup automation</th><td>Host-based rsync, hard-linked snapshots, and systemd timer</td><td>Backup service completed successfully</td></tr>
+            <tr><th scope="row">Network UPS Tools (NUT)</th><td>USB monitoring and scheduled shutdown handler</td><td>Battery/online states and timer cancellation verified</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The backup service completed successfully. A non-destructive restore test and a full timed UPS shutdown remain separate validation tasks.</p>
+    </section>
+
+    <section id="project-gallery" class="section wrap">
+      <div class="section-heading"><h2>Project Gallery</h2><p>Hardware assembly and service validation</p></div>
+      <div class="gallery-grid">
+        <figure class="gallery-item inventory">
+          <a href="images/10hardware-inventory.png"><img loading="lazy" src="images/10hardware-inventory.png" alt="Proxmox server hardware inventory"></a>
+          <figcaption>Hardware Inventory</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/3drive-bay.jpg"><img loading="lazy" src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives"></a>
+          <figcaption>Storage Installation</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/4case-interior.png"><img loading="lazy" src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 server"></a>
+          <figcaption>Chassis Assembly</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/6containers.png"><img loading="lazy" src="images/6containers.png" alt="Proxmox VE container overview for Samba and Jellyfin"></a>
+          <figcaption>Container Deployment</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/7samba-share.png"><img loading="lazy" src="images/7samba-share.png" alt="Test folder opened through the Samba share"></a>
+          <figcaption>SMB Access Validation</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/8jellyfin-playback.png"><img loading="lazy" src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play"></a>
+          <figcaption>Direct Play Verification</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/9backup-result.png"><img loading="lazy" src="images/9backup-result.png" alt="Successful backup service exit status and next scheduled run"></a>
+          <figcaption>Backup Execution</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a href="images/5ups.png"><img loading="lazy" src="images/5ups.png" alt="CyberPower UPS connected to the Proxmox host"></a>
+          <figcaption>UPS Installation</figcaption>
+        </figure>
+      </div>
+      <p class="supporting-link"><a href="images/5ups.png">UPS installation photograph</a> · <a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md">Complete build documentation</a></p>
+    </section>
+
+    <section id="systems-administration-skills-demonstrated" class="section wrap">
+      <div class="section-heading"><h2>Systems Administration Skills Demonstrated</h2></div>
+      <div class="table-frame" role="region" aria-label="Systems administration competencies" tabindex="0">
+        <table class="data-table">
+          <thead><tr><th scope="col">Competency</th><th scope="col">Practical Application</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Linux administration</th><td>Filesystems, mount management, service management, and CLI diagnostics</td></tr>
+            <tr><th scope="row">Virtualization</th><td>Proxmox VE deployment and LXC lifecycle management</td></tr>
+            <tr><th scope="row">Networking</th><td>LAN connectivity, SMB access, and verified Jellyfin container firewall rules</td></tr>
+            <tr><th scope="row">Storage administration</th><td>UUID-based mounts, separate disk roles, and read-only bindings</td></tr>
+            <tr><th scope="row">Automation</th><td>Bash scripting, rsync, scheduled systemd services, and event handling</td></tr>
+            <tr><th scope="row">Availability and recovery</th><td>UPS monitoring, backup execution checks, and recovery planning</td></tr>
+            <tr><th scope="row">Technical support</th><td>Hardware fault isolation, authentication troubleshooting, and log analysis</td></tr>
+            <tr><th scope="row">Documentation</th><td>Reproducible steps, configuration examples, validated results, and remaining tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="troubleshooting-and-lessons-learned" class="section wrap">
+      <div class="section-heading"><h2>Troubleshooting and Lessons Learned</h2></div>
+      <div class="table-frame" role="region" aria-label="Troubleshooting cases and outcomes" tabindex="0">
+        <table class="data-table">
+          <thead><tr><th scope="col">Issue</th><th scope="col">Diagnostic Approach and Outcome</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Intermittent power cycling</th><td>Checked front-panel connections, power cables, and RAM; isolated a faulty memory module and installed 32 GB of replacement memory.</td></tr>
+            <tr><th scope="row">BIOS stopped at B4 with USB drive attached</th><td>Isolated the external drive as a boot-time trigger; booting with it disconnected worked.</td></tr>
+            <tr><th scope="row">NVIDIA driver build failed</th><td>Identified the driver/kernel obstacle; retained direct media playback rather than depending on GPU transcoding.</td></tr>
+            <tr><th scope="row">UPS driver startup problem</th><td>Investigated USB permissions and verified battery/online events after configuration.</td></tr>
+            <tr><th scope="row">SMB login on another client</th><td>Documented successful access separately from the unresolved sign-in issue and identified log-based diagnostic steps.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="supporting-link"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-10-operations-and-recovery">Read the troubleshooting and maintenance section</a></p>
+    </section>
+
+    <section id="technical-documentation" class="section wrap">
+      <div class="section-heading"><h2>Technical Documentation</h2></div>
+      <div class="table-frame" role="region" aria-label="Technical documentation sections" tabindex="0">
+        <table class="data-table doc-table">
+          <thead><tr><th scope="col">Documentation</th><th scope="col">What It Covers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-1-hardware-inventory">Hardware inventory</a></th><td>Component selection and storage planning</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-2-installation-media-and-assembly">Installation and assembly</a></th><td>ISO verification and physical build</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-3-first-boot-and-proxmox-installation">Proxmox installation</a></th><td>First boot and host deployment</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-4-battery-backup-and-shutdown-timing">Power management</a></th><td>UPS and NUT event handling</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-5-management-access-and-firewall">Networking and access</a></th><td>Management access and firewall design</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-6-storage-and-containers">Storage and containers</a></th><td>Host filesystems and LXC deployment</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-7-samba-file-sharing">Samba</a></th><td>SMB shares and client access</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-8-jellyfin-media-streaming">Jellyfin</a></th><td>Media storage and playback</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-9-scheduled-file-backups">Backup automation</a></th><td>rsync, snapshots, and scheduling</td></tr>
+            <tr><th scope="row"><a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md#step-10-operations-and-recovery">Maintenance and recovery</a></th><td>Health checks, logs, and recovery procedures</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="supporting-link prose">The <a href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md">full technical documentation</a> also includes detailed configuration examples for filesystem mounts, the backup timer, and UPS monitoring. Commands are distinguished as recorded results or illustrative examples.</p>
+    </section>
+
+    <section id="future-improvements" class="section wrap">
+      <div class="section-heading"><h2>Future Improvements</h2></div>
+      <div class="validation-note">
+        <ul class="future-list">
+          <li>Complete and document a non-destructive backup restore test.</li>
+          <li>Complete a controlled UPS timer-expiry shutdown test.</li>
+          <li>Validate host management access and firewall settings end to end.</li>
+          <li>Enable and benchmark the 2.5 GbE network upgrade.</li>
+          <li>Resolve the remaining SMB client authentication issue.</li>
+        </ul>
+      </div>
+      <div class="actions bottom-actions">
+        <a class="button primary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build/blob/main/DOCUMENTATION.md">Read the complete documentation</a>
+        <a class="button secondary" href="https://github.com/KrisKhUSMC/Proxmox-Server-Build">View repository</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Built by Kris · B.S. Information Technology</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
