@@ -1,11 +1,11 @@
 <h1 align="center">Proxmox Home Server</h1>
 
 <p align="center">
-  <strong>Virtualization · Linux Administration · IT Infrastructure</strong>
+  <strong>Assembly · IT Infrastructure · Configuration · Virtualization · Administration · Scripting · Documentation</strong>
 </p>
 
 <p align="center">
-  A self-hosted infrastructure project designed, built, configured, and maintained by Kris.
+  A self-hosted server project designed, built, configured, and maintained by Kris.
 </p>
 
 <p align="center">
@@ -180,6 +180,3 @@ The [full technical documentation](DOCUMENTATION.md) also includes detailed conf
 - [ ] Enable and benchmark the 2.5 GbE network upgrade.
 - [ ] Resolve the remaining SMB client authentication issue.
 
----
-
-**Author:** Kris - IT Support and Systems Administration · U.S. Marine Corps Veteran · B.S. in IT with Certifications · Home Lab Projects
