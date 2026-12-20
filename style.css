@@ -205,3 +205,22 @@ nav { gap: 16px; justify-content: flex-end; }
         grid-template-columns: 1fr;
     }
 }
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #303030;
+}
+
+html {
+    scroll-padding-top: 100px;
+}
+
+@media (max-width: 660px) {
+    .site-header {
+        position: relative;
+    }
+}
