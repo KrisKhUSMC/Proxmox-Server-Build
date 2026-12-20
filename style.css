@@ -224,3 +224,22 @@ html {
         position: relative;
     }
 }
+
+.facts {
+    gap: 16px;
+    background: transparent;
+    border: none;
+    overflow: visible;
+}
+
+.facts > div:nth-child(n) {
+    background: #121212;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.facts strong {
+    color: var(--accent);
+    font-size: 2rem;
+}
