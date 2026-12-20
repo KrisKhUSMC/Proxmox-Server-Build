@@ -177,3 +177,38 @@ nav { gap: 16px; justify-content: flex-end; }
   .data-table.wide { min-width: 540px; }
   .data-table th, .data-table td { padding: 11px; }
 }
+
+Inventory and UPS Installation images, add this code at the bottom of your style.css:
+/* Uniform two-column project gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Remove special full-width placement */
+.gallery-item.inventory,
+.gallery-item:last-child {
+    grid-column: auto;
+    width: 100%;
+    justify-self: stretch;
+}
+
+/* Consistent image alignment and size */
+.gallery-item img,
+.gallery-item.inventory img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+.gallery-item figcaption {
+    text-align: center;
+}
+
+/* Mobile layout */
+@media (max-width: 660px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
