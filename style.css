@@ -1,4 +1,3 @@
-/* Proxmox Home Server — project portfolio */
 :root {
   color-scheme: dark;
   --bg: #0c151f;
@@ -140,7 +139,6 @@ figcaption { color: var(--muted); font-size: .84rem; }
   .button { transition: none; }
 }
 
-/* Expanded technical portfolio: complete README content */
 .header-inner { align-items: center; }
 nav { gap: 16px; justify-content: flex-end; }
 .hero-tags { margin-top: 20px; line-height: 1.8; font-size: .91rem; font-weight: 650; color: var(--accent); }
@@ -178,15 +176,12 @@ nav { gap: 16px; justify-content: flex-end; }
   .data-table th, .data-table td { padding: 11px; }
 }
 
-Inventory and UPS Installation images, add this code at the bottom of your style.css:
-/* Uniform two-column project gallery */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
-/* Remove special full-width placement */
 .gallery-item.inventory,
 .gallery-item:last-child {
     grid-column: auto;
@@ -194,7 +189,6 @@ Inventory and UPS Installation images, add this code at the bottom of your style
     justify-self: stretch;
 }
 
-/* Consistent image alignment and size */
 .gallery-item img,
 .gallery-item.inventory img {
     width: 100%;
@@ -206,7 +200,6 @@ Inventory and UPS Installation images, add this code at the bottom of your style
     text-align: center;
 }
 
-/* Mobile layout */
 @media (max-width: 660px) {
     .gallery-grid {
         grid-template-columns: 1fr;
