@@ -65,7 +65,7 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
 | 1 TB Seagate HDD | Samba Backups and Dated Snapshots |
 | 4 TB External USB HDD | Read-only Jellyfin Media Library |
 
-[Detailed hardware inventory and assembly](DOCUMENTATION.md#step-1-hardware-inventory)
+[Detailed Hardware Inventory and Assembly](DOCUMENTATION.md#step-1-hardware-inventory)
 
 ## Deployed Services
 
@@ -178,7 +178,7 @@ The backup service completed successfully. A non-destructive restore test and a 
 | UPS driver startup problem | Investigated USB permissions and verified battery/online events after configuration. |
 | SMB login on another client | Documented successful access separately from the unresolved sign-in issue and identified log-based diagnostic steps. |
 
-[Read the troubleshooting and maintenance section](DOCUMENTATION.md#step-10-operations-and-recovery)
+[Read the Troubleshooting and Maintenance Section](DOCUMENTATION.md#step-10-operations-and-recovery)
 
 ## Technical documentation
 
