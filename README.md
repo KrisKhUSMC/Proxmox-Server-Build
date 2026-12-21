@@ -23,11 +23,11 @@
 
 ---
 
-## Project overview
+## Project Overview
 
 I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home server using repurposed hardware and dedicated storage for file sharing, media streaming, and backup operations. The project demonstrates the complete infrastructure lifecycle, from hardware selection and assembly to Linux deployment, service configuration, operational monitoring, and troubleshooting.
 
-**Project objectives**
+**Project Objectives**
 
 - Centralize shared files through authenticated SMB access.
 - Isolate services in independent Linux containers.
@@ -35,7 +35,7 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
 - Automate scheduled backups to a separate physical disk.
 - Monitor UPS power events and coordinate a graceful shutdown.
 
-## Infrastructure architecture
+## Infrastructure Architecture
 
 <p align="center">
   <img src="images/2server-layout.png" alt="Proxmox host architecture showing Samba, Jellyfin, separate storage drives, nightly backups, and UPS monitoring" width="900">
@@ -79,7 +79,7 @@ I designed and deployed a bare-metal Proxmox Virtual Environment (VE) home serve
 
 The backup service completed successfully. A non-destructive restore test and a full timed UPS shutdown remain separate validation tasks.
 
-## Project gallery
+## Project Gallery
 
 <details open>
 <summary><strong>Hardware Assembly and Service Validation</strong></summary>
@@ -157,7 +157,7 @@ The backup service completed successfully. A non-destructive restore test and a 
 
 ## Systems Administration Skills Demonstrated
 
-| Competency | Practical application |
+| Competency | Practical Application |
 | --- | --- |
 | Linux administration | Filesystems, mount management, service management, and CLI diagnostics |
 | Virtualization | Proxmox VE deployment and LXC lifecycle management |
@@ -180,7 +180,7 @@ The backup service completed successfully. A non-destructive restore test and a 
 
 [Read the Troubleshooting and Maintenance Section](DOCUMENTATION.md#step-10-operations-and-recovery)
 
-## Technical documentation
+## Technical Documentation
 
 | Documentation | What it covers |
 | --- | --- |
@@ -198,7 +198,7 @@ The backup service completed successfully. A non-destructive restore test and a 
 The [full technical documentation](DOCUMENTATION.md) also includes detailed configuration examples for filesystem mounts, the backup timer, and UPS monitoring. Commands are distinguished as recorded results or illustrative examples.
 
 
-## Future improvements
+## Future Improvements
 
 - [ ] Complete and document a non-destructive backup restore test.
 - [ ] Complete a controlled UPS timer-expiry shutdown test.
