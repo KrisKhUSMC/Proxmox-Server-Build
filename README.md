@@ -151,7 +151,7 @@ The backup service completed successfully. A non-destructive restore test and a 
   </tr>
 </table>
 
-[Complete build documentation](DOCUMENTATION.md)
+[Complete Build Documentation](DOCUMENTATION.md)
 
 </details>
 
