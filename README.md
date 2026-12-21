@@ -85,47 +85,73 @@ The backup service completed successfully. A non-destructive restore test and a 
 <summary><strong>Hardware Assembly and Service Validation</strong></summary>
 
 <table>
-    <tr>
-    <td align="center" colspan="2">
+  <tr>
+    <td align="center" valign="middle" width="50%">
       <a href="images/10hardware-inventory.png">
-        <img src="images/10hardware-inventory.png" alt="Proxmox server hardware inventory" width="800">
+        <img src="images/10hardware-inventory.png" alt="Proxmox server hardware inventory" width="400">
       </a>
-      <p><strong>Hardware Inventory</strong></p>
+    </td>
+    <td align="center" valign="middle" width="50%">
+      <a href="images/3drive-bay.jpg">
+        <img src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives" width="400">
+      </a>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <a href="images/3drive-bay.jpg"><img src="images/3drive-bay.jpg" alt="Server drive bay with the fitted storage drives" width="400"></a>
-      <p><strong>Storage Installation</strong></p>
+    <td align="center"><strong>Hardware Inventory</strong></td>
+    <td align="center"><strong>Storage Installation</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="images/4case-interior.png">
+        <img src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 server" width="400">
+      </a>
     </td>
-    <td align="center" width="50%">
-      <a href="images/4case-interior.png"><img src="images/4case-interior.png" alt="Inside the completed SilverStone GD09 server" width="400"></a>
-      <p><strong>Chassis Assembly</strong></p>
+    <td align="center" valign="middle">
+      <a href="images/6containers.png">
+        <img src="images/6containers.png" alt="Proxmox VE container overview for Samba and Jellyfin" width="400">
+      </a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="images/6containers.png"><img src="images/6containers.png" alt="Proxmox VE container overview for Samba and Jellyfin" width="400"></a>
-      <p><strong>Container Deployment</strong></p>
+    <td align="center"><strong>Chassis Assembly</strong></td>
+    <td align="center"><strong>Container Deployment</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="images/7samba-share.png">
+        <img src="images/7samba-share.png" alt="Test folder opened through the Samba share" width="400">
+      </a>
     </td>
-    <td align="center">
-      <a href="images/7samba-share.png"><img src="images/7samba-share.png" alt="Test folder opened through the Samba share" width="400"></a>
-      <p><strong>SMB Access Validation</strong></p>
+    <td align="center" valign="middle">
+      <a href="images/8jellyfin-playback.png">
+        <img src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play" width="400">
+      </a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="images/8jellyfin-playback.png"><img src="images/8jellyfin-playback.png" alt="Jellyfin playback details showing Direct Play" width="400"></a>
-      <p><strong>Direct Play Verification</strong></p>
+    <td align="center"><strong>SMB Access Validation</strong></td>
+    <td align="center"><strong>Direct Play Verification</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="images/9backup-result.png">
+        <img src="images/9backup-result.png" alt="Successful backup service exit status and next scheduled run" width="400">
+      </a>
     </td>
-    <td align="center">
-      <a href="images/9backup-result.png"><img src="images/9backup-result.png" alt="Successful backup service exit status and next scheduled run" width="400"></a>
-      <p><strong>Backup Execution</strong></p>
+    <td align="center" valign="middle">
+      <a href="images/5ups.png">
+        <img src="images/5ups.png" alt="CyberPower UPS connected to the Proxmox host" width="400">
+      </a>
     </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Backup Execution</strong></td>
+    <td align="center"><strong>UPS Installation</strong></td>
   </tr>
 </table>
 
-[UPS installation photograph](images/5ups.png) · [Complete build documentation](DOCUMENTATION.md)
+[Complete build documentation](DOCUMENTATION.md)
 
 </details>
 
